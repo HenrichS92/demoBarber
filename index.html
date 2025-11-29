@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loko Boko Barber Shop</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Michroma&family=Cinzel:wght@700&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background: #000;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        :root {
+            /* centralná výška mapy / contact bloku — uprav podľa potreby */
+            --contact-map-height: 340px;
+        }
+
+        /* -------------------------
+       BACKGROUND IMAGE SHADOW
+    -------------------------- */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('backGround.jpg');
+            background-image: url('backGround Medium.jpeg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.30;
+            /* shadow style */
+            filter: blur(3px);
+            z-index: -1;
+        }
+
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: brightness(0.65);
+        }
+
+        .logo {
+            width: clamp(180px, 50vw, 450px); /* min, preferovaná veľkosť, max */
+            height: clamp(180px, 30vw, 300px);
+            background-size: contain;
+            background-repeat: no-repeat;
+            margin-bottom: 0px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            color: #d4af37;
+            margin: 0;
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            font-family: 'Michroma', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            margin-top: 10px;
+            color: #ccc;
+        }
+
+        .btn-primary {
+            margin-top: 35px;
+            padding: 14px 32px;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: 0.3s;
+            border-radius: 4px;
+            letter-spacing: 2px;
+        }
+
+        .btn-primary:hover {
+            background: #d4af37;
+            color: #000;
+        }
+
+        .services {
+            padding: 70px 10%;
+            display: grid;
+            gap: 40px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            backdrop-filter: brightness(0.5);
+        }
+
+        .card {
+            border: 2px solid #2b2b2b;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            transition: 0.3s;
+            background: rgba(15, 15, 15, 0.75);
+        }
+        
+        .contact {
+            padding: 56px 8%;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 28px;
+            /* stretch ensures both columns match the same row height */
+            align-items: stretch;
+            background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+            border-top: 1px solid rgba(255,255,255,0.03);
+       }
+
+        .map-container {
+            position: relative;
+            /* base height for the map; grid row will match the tallest cell */
+            min-height: var(--contact-map-height);
+            align-self: stretch;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.03);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            gap: 10px;
+        }
+ 
+         .map-container iframe {
+             width: 100%;
+             height: 100%;
+             min-height: 340px;
+             border: 0;
+             display: block;
+         }
+ 
+         .contact-card {
+             padding: 24px;
+             border-radius: 12px;
+             background: linear-gradient(180deg, rgba(18,18,18,0.85), rgba(10,10,10,0.6));
+             border: 1px solid rgba(255,255,255,0.03);
+             color: #ddd;
+             display: flex;
+             flex-direction: column;
+             gap: 12px;
+             /* ensure contact-card matches map height */
+             min-height: var(--contact-map-height);
+             align-self: stretch;
+             /* distribute content vertically (title top, actions bottom) */
+             justify-content: space-between;
+         }
+
+        /* contact info: avoid vertical centering and remove extra <p> margins */
+        .contact-info {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* keep items stacked from top */
+            gap: 8px; /* small controlled spacing between lines */
+            font-size: 0.95rem;
+            color: #cfcfcf;
+            line-height: 1.35; /* tighter line height */
+        }
+
+        /* reset paragraph margins inside contact-info to prevent large gaps */
+        .contact-info p {
+            margin: 0; /* remove default p margins */
+            padding: 0;
+        }
+
+        /* ensure actions stay grouped and aligned to the bottom */
+        .contact-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: flex-start;
+            margin-top: 8px;
+        }
+
+        .contact-card h2 {
+            margin: 0 0 6px 0;
+            color: #d4af37;
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+        }
+
+        .contact-info {
+            font-size: 0.95rem;
+            color: #cfcfcf;
+            line-height: 1.5;
+        }
+
+        .contact-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-secondary {
+            padding: 10px 14px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.06);
+            color: #ddd;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(212,175,55,0.08);
+            color: #d4af37;
+            border-color: rgba(212,175,55,0.35);
+        }
+
+        @media (max-width: 880px) {
+            .contact {
+                grid-template-columns: 1fr;
+                padding: 15px 6%;
+            }
+
+            .contact-card {
+                order: 2;
+            }
+
+            .map-container {
+                order: 1;
+            }
+        }
+
+        /* Socials section */
+        .socials {
+            padding: 15px 5%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            border-top: 1px solid rgba(255,255,255,0.03);
+            background: linear-gradient(180deg, rgba(255,255,255,0.005), rgba(255,255,255,0.00));
+        }
+
+        .socials .label {
+            color: #ccc;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        .socials-list {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .socials-list a {
+            display: inline-grid;
+            place-items: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.03);
+            transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .socials-list a svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+            opacity: 0.85;
+        }
+
+        .socials-list a:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(212,175,55,0.12);
+            background: rgba(212,175,55,0.08);
+            color: #d4af37;
+        }
+
+        @media (max-width: 480px) {
+            .socials-list a { width: 44px; height: 44px; }
+            .socials-list a svg { width: 20px; height: 20px; }
+        }
+
+        .card:hover {
+            border-color: #d4af37;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .card h3 {
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-family: 'Cinzel';
+        }
+
+        footer {
+            padding: 30px;
+            text-align: center;
+            backdrop-filter: brightness(0.3);
+            color: #777;
+            border-top: 1px solid #222;
+        }
+        
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <!-- Logo placeholder; can replace with generated logo -->
+        <div class="logo" style="background-image: url('BokosLokos_Logo_Transparent.png');"></div>
+
+        <h1>Bokos Lokos</h1>
+        <p class="subtitle">BARBEROS</p>
+        <a href="https://services.bookio.com/bokos-lokos/widget?lang=sk" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            BOOK NOW
+        </a>
+    </header>
+
+    <section class="services">
+        <div class="card">
+            <h3>Modern Cut</h3>
+            <p>Clean, sharp, precision barbering.</p>
+        </div>
+        <div class="card">
+            <h3>Beard Sculpt</h3>
+            <p>Tailored beard shaping with hot towel.</p>
+        </div>
+        <div class="card">
+            <h3>Hot Shave</h3>
+            <p>Traditional blade shave with warm oils.</p>
+        </div>
+    </section>
+
+     <section id="contact" class="contact" aria-labelledby="contact-heading">
+        <div class="map-container" role="region" aria-label="Map — Bokos Lokos location">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2362.3429741943587!2d17.09641597584489!3d48.107531653253176!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x476c89961afd7edd%3A0x213baf104bc8a2a0!2sBudat%C3%ADnska%203143%2F7%2C%20851%2005%20Petr%C5%BEalka!5e1!3m2!1ssk!2ssk!4v1764415855638!5m2!1ssk!2ssk"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen=""
+                title="Bokos Lokos — Location"
+            ></iframe>
+        </div>
+
+        <aside class="contact-card" aria-labelledby="contact-heading">
+            <h2 id="contact-heading">Kontakt & Poloha</h2>
+            <div class="contact-info">
+                <p><strong>Adresa:</strong><br>Budatínska 3143/7, 851 05 Petržalka</p>
+                <p><strong>Tel.:</strong><br><a href="tel:421900000000" style="color:inherit; text-decoration:none;">421 900 000 000</a></p>
+                <p><strong>Otvorené:</strong><br>Po–Pia 09:00–19:00 · So 09:00–14:00 · Ne zatvorené</p>
+            </div>
+
+            <div class="contact-actions">
+                <a class="btn-secondary" href="https://www.google.com/maps/dir/?api=1&destination=Budatinska3143%2F7Petrzalka" target="_blank" rel="noopener noreferrer">NAVIGOVAŤ</a>
+            </div>
+        </aside>
+    </section>
+
+<footer>
+    <section class="socials" aria-label="Social media links">
+        <div class="label">Follow us</div>
+        <div class="socials-list" role="list">
+            <a role="listitem" aria-label="Instagram — Bokos Lokos" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+                <!-- Instagram SVG -->
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm6.5-.75a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/>
+                </svg>
+            </a>
+
+            <a role="listitem" aria-label="Facebook — Bokos Lokos" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
+                <!-- Facebook SVG -->
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M22 12a10 10 0 1 0-11.5 9.9v-7H8.9v-2.9h1.6V9.5c0-1.6 1-2.5 2.4-2.5.7 0 1.4.1 1.4.1v1.6h-.8c-.8 0-1.1.6-1.1 1.1v1.4h1.9l-.3 2.9h-1.6v7A10 10 0 0 0 22 12z"/>
+                </svg>
+            </a>
+
+            <a role="listitem" aria-label="TikTok — Bokos Lokos" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">
+                <!-- TikTok SVG -->
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M17.5 6.5a4.5 4.5 0 0 1-4.5-4.5v9.7A4.8 4.8 0 1 1 11 19v.3a6.5 6.5 0 1 0 6.5-6.5V6.5z"/>
+                </svg>
+            </a>
+
+            <a role="listitem" aria-label="YouTube — Bokos Lokos" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
+                <!-- YouTube SVG -->
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.6 3.5 12 3.5 12 3.5s-7.6 0-9.4.6A3 3 0 0 0 .5 6.2 31.7 31.7 0 0 0 0 12a31.7 31.7 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.8.6 9.4.6 9.4.6s7.6 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.7 31.7 0 0 0 24 12a31.7 31.7 0 0 0-.5-5.8zM10 15.5v-7l6 3.5-6 3.5z"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+  
+    © 2025 Bokos Lokos BARBEROS
+  </footer>
+</body>
+</html>
